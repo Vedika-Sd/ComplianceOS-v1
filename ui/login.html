@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ComplianceOS — Sign In</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #060910;
+        --bg2: #0d1420;
+        --surface: #131e2e;
+        --border: rgba(255, 255, 255, 0.07);
+        --border2: rgba(255, 255, 255, 0.12);
+        --ink: #f0f4ff;
+        --ink2: #8fa3be;
+        --ink3: #4a6080;
+        --blue: #3b82f6;
+        --blue-glow: rgba(59, 130, 246, 0.15);
+        --cyan: #22d3ee;
+        --red: #ef4444;
+        --fd: "Syne", sans-serif;
+        --fb: "DM Sans", sans-serif;
+        --fm: "DM Mono", monospace;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: var(--fb);
+        background: var(--bg);
+        color: var(--ink);
+        min-height: 100vh;
+        display: grid;
+        grid-template-columns: 1fr 440px;
+      }
+      a {
+        color: inherit;
+      }
+
+      /* Left brand panel */
+      .brand {
+        background: linear-gradient(160deg, var(--bg2) 0%, var(--bg) 100%);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 44px;
+        position: relative;
+        overflow: hidden;
+        border-right: 1px solid var(--border);
+      }
+      .brand::before {
+        content: "";
+        position: absolute;
+        top: -100px;
+        left: -60px;
+        width: 340px;
+        height: 340px;
+        background: radial-gradient(
+          circle,
+          rgba(59, 130, 246, 0.1) 0%,
+          transparent 65%
+        );
+      }
+      .blogo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        position: relative;
+      }
+      .blogo-icon {
+        width: 34px;
+        height: 34px;
+        background: linear-gradient(135deg, var(--blue), var(--cyan));
+        border-radius: 9px;
+        display: grid;
+        place-items: center;
+        font-size: 16px;
+        box-shadow: 0 0 20px var(--blue-glow);
+      }
+      .blogo-text {
+        font-family: var(--fd);
+        font-size: 1rem;
+        font-weight: 800;
+      }
+      .brand-mid {
+        position: relative;
+        max-width: 380px;
+      }
+      .brand-mid h2 {
+        font-family: var(--fd);
+        font-size: 1.9rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1.2;
+        margin-bottom: 14px;
+      }
+      .brand-mid p {
+        color: var(--ink2);
+        font-size: 0.9rem;
+        line-height: 1.7;
+      }
+      .brand-stat {
+        position: relative;
+        display: flex;
+        gap: 28px;
+      }
+      .bs {
+        font-family: var(--fm);
+      }
+      .bs b {
+        display: block;
+        font-family: var(--fd);
+        font-size: 1.3rem;
+        color: var(--cyan);
+        font-weight: 700;
+      }
+      .bs span {
+        font-size: 0.7rem;
+        color: var(--ink3);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+
+      /* Right form panel */
+      .form-side {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px;
+      }
+      .fcard {
+        width: 100%;
+        max-width: 340px;
+      }
+      .fcard h1 {
+        font-family: var(--fd);
+        font-size: 1.5rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        margin-bottom: 6px;
+      }
+      .fcard .sub {
+        color: var(--ink3);
+        font-size: 0.85rem;
+        margin-bottom: 28px;
+      }
+      .field {
+        margin-bottom: 14px;
+      }
+      .field label {
+        display: block;
+        font-size: 0.78rem;
+        color: var(--ink2);
+        margin-bottom: 6px;
+        font-weight: 500;
+      }
+      .field input {
+        width: 100%;
+        background: var(--surface);
+        border: 1px solid var(--border2);
+        color: var(--ink);
+        padding: 11px 13px;
+        border-radius: 9px;
+        font-family: var(--fb);
+        font-size: 0.87rem;
+        transition: border-color 0.2s;
+      }
+      .field input:focus {
+        outline: none;
+        border-color: var(--blue);
+        box-shadow: 0 0 0 3px var(--blue-glow);
+      }
+      .field input::placeholder {
+        color: var(--ink3);
+      }
+      .submit {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 9px;
+        background: var(--blue);
+        color: #fff;
+        font-family: var(--fb);
+        font-weight: 600;
+        font-size: 0.87rem;
+        cursor: pointer;
+        transition: all 0.2s;
+        box-shadow: 0 0 20px var(--blue-glow);
+        margin-top: 6px;
+      }
+      .submit:hover {
+        background: #2563eb;
+        transform: translateY(-1px);
+      }
+      .submit:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        transform: none;
+      }
+      .err {
+        background: rgba(239, 68, 68, 0.08);
+        border: 1px solid rgba(239, 68, 68, 0.25);
+        color: var(--red);
+        font-size: 0.8rem;
+        padding: 10px 13px;
+        border-radius: 9px;
+        margin-bottom: 14px;
+        display: none;
+      }
+      .toggle {
+        text-align: center;
+        margin-top: 22px;
+        font-size: 0.83rem;
+        color: var(--ink3);
+      }
+      .toggle a {
+        color: var(--cyan);
+        font-weight: 500;
+        cursor: pointer;
+      }
+      .divider {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 22px 0;
+        color: var(--ink3);
+        font-size: 0.72rem;
+      }
+      .divider::before,
+      .divider::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--border);
+      }
+
+      @media (max-width: 860px) {
+        body {
+          grid-template-columns: 1fr;
+        }
+        .brand {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="brand">
+      <a class="blogo" href="landing.html"
+        ><div class="blogo-icon">⚖️</div>
+        <span class="blogo-text">ComplianceOS</span></a
+      >
+      <div class="brand-mid">
+        <h2>
+          Regulatory intelligence, built for how Indian businesses actually
+          grow.
+        </h2>
+        <p>
+          Deterministic rule engine. Grounded citations. A full audit trail of
+          every decision — nothing guessed, nothing hidden.
+        </p>
+      </div>
+      <div class="brand-stat">
+        <div class="bs"><b>6</b><span>Regulators covered</span></div>
+        <div class="bs"><b>24</b><span>Compliance rules</span></div>
+        <div class="bs"><b>1.0</b><span>Rule engine confidence</span></div>
+      </div>
+    </div>
+
+    <div class="form-side">
+      <div class="fcard">
+        <h1 id="title">Welcome back</h1>
+        <p class="sub" id="subtitle">Sign in to your compliance dashboard</p>
+        <div class="err" id="err"></div>
+
+        <div class="field" id="nameField" style="display: none">
+          <label>Full name</label>
+          <input id="fullName" placeholder="Your name" />
+        </div>
+        <div class="field">
+          <label>Email</label>
+          <input id="email" type="email" placeholder="you@company.in" />
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <input id="password" type="password" placeholder="••••••••" />
+        </div>
+        <button class="submit" id="submitBtn" onclick="submitForm()">
+          Sign in
+        </button>
+
+        <div class="toggle">
+          <span id="toggleText">Don't have an account?</span>
+          <a onclick="toggleMode()" id="toggleLink">Sign up</a>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const API = "http://localhost:8000/api";
+      let mode =
+        new URLSearchParams(window.location.search).get("mode") === "signup"
+          ? "signup"
+          : "login";
+
+      function render() {
+        const isSignup = mode === "signup";
+        document.getElementById("title").textContent = isSignup
+          ? "Create your account"
+          : "Welcome back";
+        document.getElementById("subtitle").textContent = isSignup
+          ? "Start mapping your compliance obligations"
+          : "Sign in to your compliance dashboard";
+        document.getElementById("submitBtn").textContent = isSignup
+          ? "Create account"
+          : "Sign in";
+        document.getElementById("toggleText").textContent = isSignup
+          ? "Already have an account?"
+          : "Don't have an account?";
+        document.getElementById("toggleLink").textContent = isSignup
+          ? "Sign in"
+          : "Sign up";
+        document.getElementById("nameField").style.display = isSignup
+          ? "block"
+          : "none";
+      }
+      function toggleMode() {
+        mode = mode === "login" ? "signup" : "login";
+        render();
+      }
+      render();
+
+      async function submitForm() {
+        const errEl = document.getElementById("err");
+        errEl.style.display = "none";
+        const btn = document.getElementById("submitBtn");
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value;
+        const fullName = document.getElementById("fullName").value.trim();
+
+        if (!email || !password) {
+          errEl.textContent = "Email and password are required";
+          errEl.style.display = "block";
+          return;
+        }
+        if (mode === "signup" && password.length < 8) {
+          errEl.textContent = "Password must be at least 8 characters";
+          errEl.style.display = "block";
+          return;
+        }
+
+        btn.disabled = true;
+        btn.textContent = "Please wait...";
+        try {
+          const body =
+            mode === "signup"
+              ? { email, password, full_name: fullName }
+              : { email, password };
+          const r = await fetch(`${API}/auth/${mode}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(body),
+          });
+          const data = await r.json();
+
+          if (!r.ok) {
+            // FastAPI validation errors (422) come back as an array, not a string
+            let message = "Something went wrong";
+            if (Array.isArray(data.detail)) {
+              message = data.detail.map((d) => d.msg).join(", ");
+            } else if (typeof data.detail === "string") {
+              message = data.detail;
+            }
+            throw new Error(message);
+          }
+
+          sessionStorage.setItem("token", data.access_token);
+          sessionStorage.setItem("user_id", data.user_id);
+          window.location.href = "index.html";
+        } catch (e) {
+          errEl.textContent = e.message;
+          errEl.style.display = "block";
+          btn.disabled = false;
+          render();
+        }
+      }
+    </script>
+  </body>
+</html>
