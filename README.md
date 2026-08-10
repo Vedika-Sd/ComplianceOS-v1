@@ -32,29 +32,6 @@ The LLM never decides whether an obligation is triggered. It only narrates a dec
 
 ---
 
-## Try it in 60 seconds
-
-Once the server is running, sign up and paste in this demo business — it's tuned to trigger both a GST obligation and an MSME benefit in one pass, so the dashboard isn't empty:
-
-| Field                     | Value                    |
-| ------------------------- | ------------------------ |
-| Business Name             | Sahyadri Fabtech Pvt Ltd |
-| Entity Type               | Private Limited          |
-| Industry                  | Manufacturing            |
-| State                     | Maharashtra              |
-| Annual Turnover           | **₹5.2 Cr**              |
-| Plant / Machinery         | ₹0.9 Cr                  |
-| B2B Sales %               | 85                       |
-| Has GSTIN                 | ✅                       |
-| Udyam Registration (MSME) | ✅                       |
-| Files E-Invoices          | ❌                       |
-
-Turnover just above ₹5 Cr with e-invoicing still off triggers `GST-003` (mandatory e-invoicing, currently non-compliant) — the easiest rule in the system to explain out loud. Udyam registration ON surfaces the MSME 45-day payment-protection benefit at the same time, so you see an obligation and a benefit side by side. Then open **Scenario Simulator** and slide turnover to ₹52 Cr to watch the MSME classification jump from Micro to Small in real time.
-
-Or use the **Quick fill** pills on the Register Business page for a FinTech/NBFC or IT Startup profile instead.
-
----
-
 ## Architecture — why it looks like this
 
 ```mermaid
