@@ -52,4 +52,4 @@ def get_current_user(authorization: str = Header(None)) -> dict:
 
     token = authorization.removeprefix("Bearer ").strip()
     payload = decode_access_token(token)
-    return {"user_id": payload["sub"], "email": payload["email"]}
+    return {"user_id": payload["sub"], "email": payload["email"]} 
