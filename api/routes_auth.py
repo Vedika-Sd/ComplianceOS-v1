@@ -29,7 +29,7 @@ async def signup(data: SignupIn):
 
     user_id = create_user(data.email, hash_password(data.password), data.full_name)
     token = create_access_token(user_id, data.email)
-    return {"access_token": token, "token_type": "bearer", "user_id": user_id}
+    return {"access_token": token, "token_type": "bearer", "user_id": user_id} 
 
 
 @router.post("/login")
