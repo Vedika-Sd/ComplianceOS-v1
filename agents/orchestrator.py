@@ -62,7 +62,7 @@ def run_full_analysis(business_id: str, run_scenario: bool = False,
         "errors": [],
     }
 
-    # ── Step 1: Monitor Agent ─────────────────────────────────────────────────
+    # Step 1: Monitor Agent
     print("STEP 1/4 — Monitor Agent")
     try:
         monitor_result = monitor.run(create_alerts=True)
@@ -78,7 +78,7 @@ def run_full_analysis(business_id: str, run_scenario: bool = False,
                   error_message=str(e), recovery_action="Continuing to analyst")
         print(f"   ⚠️  Monitor failed (continuing): {e}")
 
-    # ── Step 2: Analyst Agent ─────────────────────────────────────────────────
+    # Step 2: Analyst Agent 
     print("\nSTEP 2/4 — Analyst Agent")
     try:
         analyst_result = analyst.run(business_id, session_id)
@@ -95,9 +95,9 @@ def run_full_analysis(business_id: str, run_scenario: bool = False,
         audit_log("Orchestrator", "analyst_agent_failed", status="failure",
                   business_id=business_id, session_id=session_id,
                   error_message=str(e), recovery_action="Using empty obligations")
-        print(f"   ❌ Analyst failed: {e}")
+        print(f"   Analyst failed: {e}")
 
-    # ── Step 3: Action Agent ──────────────────────────────────────────────────
+    # Step 3: Action Agent 
     print("\nSTEP 3/4 — Action Agent")
     try:
         action_result = action.run(
@@ -116,7 +116,7 @@ def run_full_analysis(business_id: str, run_scenario: bool = False,
         audit_log("Orchestrator", "action_agent_failed", status="failure",
                   business_id=business_id, session_id=session_id,
                   error_message=str(e), recovery_action="Skipping action plan")
-        print(f"   ⚠️  Action agent failed (continuing): {e}")
+        print(f"   Action agent failed (continuing): {e}")
 
     # ── Step 4: Simulation Agent (if requested) ───────────────────────────────
     if run_scenario and scenario_turnover:
@@ -139,12 +139,12 @@ def run_full_analysis(business_id: str, run_scenario: bool = False,
             err = f"SimulationAgent: {e}"
             results["errors"].append(err)
             results["simulation"] = {"error": str(e)}
-            print(f"   ⚠️  Simulation failed (continuing): {e}")
+            print(f"   Simulation failed (continuing): {e}")
     else:
         print("\nSTEP 4/4 — Simulation (skipped)")
         results["simulation"] = None
 
-    # ── Finalize ──────────────────────────────────────────────────────────────
+    # Finalize 
     elapsed = (datetime.utcnow() - pipeline_start).total_seconds()
     results["elapsed_seconds"] = round(elapsed, 2)
     results["audit_trail"] = get_audit_trail(business_id=business_id, session_id=session_id, limit=20)
