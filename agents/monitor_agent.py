@@ -75,7 +75,7 @@ def run(create_alerts: bool = True) -> dict:
     matches them to affected businesses, creates alerts.
     """
     start = datetime.utcnow()
-    print("📡 Monitor Agent: Starting regulatory scan...")
+    print("Monitor Agent: Starting regulatory scan...")
 
     session_id = f"mon_{datetime.utcnow().strftime('%Y%m%d_%H%M%S')}"
 
@@ -89,7 +89,7 @@ def run(create_alerts: bool = True) -> dict:
 
     # Get all businesses
     businesses = get_all_businesses()
-    print(f"   📊 Monitoring {len(businesses)} business profiles")
+    print(f"   Monitoring {len(businesses)} business profiles")
 
     alerts_created = 0
     matched_alerts = []
@@ -148,13 +148,13 @@ def run(create_alerts: bool = True) -> dict:
         if stats["chunks"] == 0:
             count = load_corpus()
             chroma_status = f"loaded_{count}_chunks"
-            print(f"   📚 ChromaDB: loaded {count} regulatory chunks")
+            print(f"   ChromaDB: loaded {count} regulatory chunks")
         else:
             chroma_status = f"ready_{stats['chunks']}_chunks"
-            print(f"   📚 ChromaDB: {stats['chunks']} chunks already indexed")
+            print(f"   ChromaDB: {stats['chunks']} chunks already indexed")
     except Exception as e:
         chroma_status = f"error: {e}"
-        print(f"   ⚠️  ChromaDB: {e}")
+        print(f"   ChromaDB: {e}")
 
     duration = int((datetime.utcnow() - start).total_seconds() * 1000)
 
