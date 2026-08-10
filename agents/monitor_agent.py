@@ -15,7 +15,6 @@ from database.db_manager import (
     get_conn
 )
 
-# ── Simulated recent regulatory alerts (production: scrape actual portals) ────
 REGULATORY_ALERTS = [
     {
         "alert_id": "RBI-2024-DL-001",
