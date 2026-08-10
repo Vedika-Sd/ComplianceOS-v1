@@ -259,7 +259,7 @@ def get_vectorstore():
             embedding_function=embeddings,
         )
     except Exception as e:
-        print(f"⚠️  ChromaDB unavailable: {e}")
+        print(f"ChromaDB unavailable: {e}")
         return None
 
 
