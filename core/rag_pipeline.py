@@ -292,7 +292,7 @@ def load_corpus() -> int:
         vs.add_documents(all_docs)
         return len(all_docs)
     except Exception as e:
-        print(f"⚠️  Corpus load failed: {e}")
+        print(f"Corpus load failed: {e}")
         return 0
 
 
@@ -314,7 +314,7 @@ def retrieve(query: str, k: int = 5) -> List[dict]:
             for doc, score in results
         ]
     except Exception as e:
-        print(f"⚠️  RAG retrieval failed: {e}")
+        print(f"RAG retrieval failed: {e}")
         return []
 
 
