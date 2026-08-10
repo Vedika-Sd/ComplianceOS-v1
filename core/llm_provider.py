@@ -24,7 +24,7 @@ def get_llm(temperature: float = 0.1):
             )
             return llm
         except Exception as e:
-            print(f"⚠️  Groq init failed: {e}")
+            print(f"Groq init failed: {e}")
 
     try:
         from langchain_community.llms import Ollama
@@ -35,7 +35,7 @@ def get_llm(temperature: float = 0.1):
     raise EnvironmentError(
         "\n❌ No LLM configured!\n"
         "Get a FREE Groq key at https://console.groq.com\n"
-        "Then set GROQ_API_KEY in your .env file\n"
+        "Then set GROQ_API_KEY in your .env file\n"  
     )
 
 
