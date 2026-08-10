@@ -12,8 +12,6 @@
 
 _A structured agentic system that maps business facts to regulatory obligations — deterministic rules decide, retrieval grounds, the LLM only explains._
 
-[Quick Start](#quick-start) · [Try the Demo](#try-it-in-60-seconds) · [Architecture](#architecture--why-it-looks-like-this) · [Agents](#the-pipeline) · [Auth](#authentication) · [API](#api-reference)
-
 </div>
 
 ---
