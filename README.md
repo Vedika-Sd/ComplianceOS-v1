@@ -208,10 +208,6 @@ Interactive docs: `http://localhost:8000/docs`
 
 ---
 
-## Honest limits
-
----
-
 ## Author
 
 **Vedika Sardeshmukh** — AI/ML Engineer, B.Tech (AI & ML)
