@@ -24,7 +24,7 @@ class LoginIn(BaseModel):
 
 @router.post("/signup", status_code=201)
 async def signup(data: SignupIn):
-    if get_user_by_email(data.email):
+    if get_user_by_email(data.email): 
         raise HTTPException(status_code=409, detail="An account with this email already exists")
 
     user_id = create_user(data.email, hash_password(data.password), data.full_name)
